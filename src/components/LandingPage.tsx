@@ -257,7 +257,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onLogin, onSignup }) =
                                 <span />
                                 <span />
                             </div>
-                            <span className="terminal-title">TRADEREJEM // LIVE DIGIT MATRIX</span>
+                            <span className="terminal-title">TRADER EJEM // LIVE DIGIT MATRIX</span>
                             <span className="terminal-live-pill">STREAMING</span>
                         </div>
 
