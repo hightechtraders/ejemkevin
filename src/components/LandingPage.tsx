@@ -178,7 +178,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onLogin, onSignup }) =
                     </div>
                     <div className="brand-wordmark">
                         <span className="brand-name">TRADEREJEM</span>
-                        <span className="brand-tag">QUANTUM TERMINAL</span>
+                        <span className="brand-tag">LIVE DIGIT MATRIX</span>
                     </div>
                 </div>
 
@@ -248,7 +248,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onLogin, onSignup }) =
                     </div>
                 </div>
 
-                {/* Right Column: Live Simulated Quantum Scanner Card */}
+                {/* Right Column: Live Simulated Digit Matrix Card */}
                 <div className="hero-right">
                     <div className="terminal-preview-card">
                         <div className="terminal-topbar">
@@ -257,7 +257,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onLogin, onSignup }) =
                                 <span />
                                 <span />
                             </div>
-                            <span className="terminal-title">TRADER EJEM // LIVE DIGIT MATRIX</span>
+                            <span className="terminal-title">TRADEREJEM // LIVE DIGIT MATRIX</span>
                             <span className="terminal-live-pill">STREAMING</span>
                         </div>
 
