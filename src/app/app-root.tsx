@@ -16,8 +16,8 @@ const AppContent = lazy(() => import('./app-content'));
 const AppRootLoader = ({ onLoadingComplete }: { onLoadingComplete?: () => void }) => {
     return (
         <TradingPreloader 
-            appName="TraderScore" 
-            subtitle="TraderScore Trading Workspace" 
+            appName="Traderejem" 
+            subtitle="Traderejem Trading Workspace" 
             minLoadingTime={7000}
             onLoadingComplete={onLoadingComplete}
         />
@@ -160,30 +160,17 @@ const AppRoot = () => {
         return () => clearTimeout(timeoutId);
     }, [isAuthenticated]);
 
-    // Twin-button handler for Login: Sets active session flag before redirecting to Deriv OAuth
+    // Direct OAuth redirect handler for Traderejem (swap YOUR_DERIV_APP_ID with your new app ID)
     const handleLogin = () => {
         sessionStorage.setItem('active_workspace_session', 'true');
-        
-        const originalLoginBtn = document.querySelector('.auth-actions button, .btn-login, [class*="login"]') as HTMLButtonElement;
-        
-        if (originalLoginBtn) {
-            originalLoginBtn.click();
-        } else {
-            const appId = '1089'; 
-            const redirectUrl = encodeURIComponent(window.location.origin + window.location.pathname);
-            window.location.href = `https://oauth.deriv.com/oauth2/authorize?app_id=${appId}&brand=deriv&l=EN&redirect_uri=${redirectUrl}`;
-        }
+        const appId = 'YOUR_DERIV_APP_ID';
+        const redirectUrl = encodeURIComponent(window.location.origin + window.location.pathname);
+        window.location.href = `https://oauth.deriv.com/oauth2/authorize?app_id=${appId}&brand=deriv&l=EN&redirect_uri=${redirectUrl}`;
     };
 
-    // Twin-button handler for Signup
+    // Direct Signup redirect handler
     const handleSignup = () => {
-        const originalSignupBtn = document.querySelector('.signup-btn, [class*="signup"], [class*="register"]') as HTMLButtonElement;
-        
-        if (originalSignupBtn) {
-            originalSignupBtn.click();
-        } else {
-            window.open('https://home.deriv.com/dashboard', '_blank');
-        }
+        window.open('https://home.deriv.com/dashboard', '_blank');
     };
 
     // RENDER GUARDS
@@ -203,8 +190,8 @@ const AppRoot = () => {
         if (!isPreloaded) {
             return (
                 <TradingPreloader 
-                    appName="TraderScore" 
-                    subtitle="TraderScore Trading Workspace" 
+                    appName="Traderejem" 
+                    subtitle="Traderejem Trading Workspace" 
                     minLoadingTime={7000}
                     onLoadingComplete={() => setIsPreloaded(true)}
                 />
