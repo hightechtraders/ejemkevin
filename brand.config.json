@@ -1,11 +1,11 @@
 {
-    "brand_name": "Traderscore",
-    "brand_domain": "www.traderscore.pro",
+    "brand_name": "Traderejem",
+    "brand_domain": "ejemkevin.vercel.app",
     "brand_hostname": {
-        "staging": "baeonstrading-bot-template.vercel.app",
-        "production": "www.traderscore.pro"
+        "staging": "ejemkevin.vercel.app",
+        "production": "ejemkevin.vercel.app"
     },
-    "domain_name": "www.traderscore.pro",
+    "domain_name": "ejemkevin.vercel.app",
     "colors": {
         "primary": "#00f0ff",
         "secondary": "#64748b",
@@ -58,14 +58,14 @@
         "css_variable_prefix": "--brand"
     },
     "platform": {
-        "name": "Traderscore Quantum Terminal",
+        "name": "Traderejem Quantum Terminal",
         "logo": {
             "type": "image",
             "src": "/barons-logo.jfif",
-            "alt_text": "Traderscore Logo",
+            "alt_text": "Traderejem Logo",
             "link_url": "/",
             "show_text": true,
-            "text": "TRADERSCORE"
+            "text": "TRADEREJEM"
         },
         "footer": {
             "enable_language_settings": false,
@@ -73,12 +73,12 @@
         },
         "hostname": {
             "production": {
-                "com": "www.traderscore.pro",
-                "app": "www.traderscore.pro"
+                "com": "ejemkevin.vercel.app",
+                "app": "ejemkevin.vercel.app"
             },
             "staging": {
-                "com": "baeonstrading-bot-template.vercel.app",
-                "app": "baeonstrading-bot-template.vercel.app"
+                "com": "ejemkevin.vercel.app",
+                "app": "ejemkevin.vercel.app"
             }
         },
         "auth2_url": {
