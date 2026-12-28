@@ -142,7 +142,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onLogin, onSignup }) =
     };
 
     return (
-        <div className="landing-container traderejem-theme" onMouseMove={handleMouseMove}>
+        <div className="landing-container traderejem-theme single-page" onMouseMove={handleMouseMove}>
             <LiveChartBackground />
 
             <div
@@ -196,7 +196,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onLogin, onSignup }) =
                 </div>
             </header>
 
-            {/* Asymmetric Split-Screen Hero */}
+            {/* Single-Screen Split Hero */}
             <main className="landing-hero-split">
                 <div className="hero-left">
                     <div className="hero-badge">
@@ -242,8 +242,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onLogin, onSignup }) =
                         </div>
                         <div className="metric-divider" />
                         <div className="metric-pill">
-                            <span className="metric-value">24/7</span>
-                            <span className="metric-label">Synthetic Coverage</span>
+                            <span className="metric-value">Blockly + AI</span>
+                            <span className="metric-label">Dual Execution</span>
                         </div>
                     </div>
                 </div>
@@ -298,63 +298,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onLogin, onSignup }) =
                 </div>
             </main>
 
-            {/* Bento Capability Grid */}
-            <section className="bento-features-section">
-                <div className="section-heading">
-                    <span className="eyebrow">ENGINE ARCHITECTURE</span>
-                    <h2>Built for disciplined automated &amp; manual execution</h2>
-                </div>
-
-                <div className="features-bento-grid">
-                    <div className="feature-card card-wide">
-                        <div className="card-header-row">
-                            <span className="card-tag">REAL-TIME TELEMETRY</span>
-                            <span className="card-metric">WebSocket v3</span>
-                        </div>
-                        <h3>Multi-Asset AI Digit &amp; Volatility Scanner</h3>
-                        <p>
-                            Continuously monitors tick distributions across Volatility 10–100 (1s), Boom/Crash, and Jump indices to surface high-probability Over/Under and Rise/Fall setups in real time.
-                        </p>
-                    </div>
-
-                    <div className="feature-card">
-                        <div className="card-header-row">
-                            <span className="card-tag">VISUAL LOGIC</span>
-                        </div>
-                        <h3>Blockly Strategy Studio</h3>
-                        <p>
-                            Build, import, and run custom XML trading bots with instant stake, martingale, and tick-duration parameter controls.
-                        </p>
-                    </div>
-
-                    <div className="feature-card">
-                        <div className="card-header-row">
-                            <span className="card-tag">CAPITAL PROTECTION</span>
-                        </div>
-                        <h3>Automated Circuit Breakers</h3>
-                        <p>
-                            Hard Take-Profit and Stop-Loss modals halt execution automatically the moment session targets or drawdown limits are hit.
-                        </p>
-                    </div>
-
-                    <div className="feature-card card-wide">
-                        <div className="card-header-row">
-                            <span className="card-tag">DIRECT INTEGRATION</span>
-                            <span className="card-metric">Demo &amp; Real</span>
-                        </div>
-                        <h3>Instant One-Click Account Switching</h3>
-                        <p>
-                            Connect securely via official Deriv OAuth 2.0 and switch seamlessly between virtual demo testing and live CR accounts without re-authenticating.
-                        </p>
-                    </div>
-                </div>
-            </section>
-
-            {/* Footer */}
-            <footer className="landing-footer">
+            {/* Compact Single-Page Footer */}
+            <footer className="landing-footer compact-footer">
                 <div className="footer-inner">
-                    <p>&copy; {new Date().getFullYear()} <strong>Traderejem</strong> · Automated Trading Workspace powered by Deriv API.</p>
-                    <span className="risk-note">Trading synthetic indices involves risk. Trade responsibly with strict stop-loss limits.</span>
+                    <p>&copy; {new Date().getFullYear()} <strong>Traderejem</strong> · Deriv API Workspace</p>
+                    <span className="risk-note">Synthetic indices carry risk · Use stop-loss limits</span>
                 </div>
             </footer>
         </div>
