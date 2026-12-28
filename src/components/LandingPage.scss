@@ -581,8 +581,9 @@
 
         .landing-hero-split {
             grid-template-columns: 1fr;
-            gap: 16px;
-            margin: auto;
+            align-content: center;
+            gap: 14px;
+            margin: 0 auto;
             padding: 6px 18px;
         }
     }
@@ -609,7 +610,7 @@
         }
 
         .landing-hero-split {
-            gap: 12px;
+            gap: 10px;
             padding: 4px 14px;
 
             .hero-left {
@@ -620,12 +621,19 @@
                 }
 
                 .hero-title {
-                    font-size: 23px;
-                    margin-bottom: 8px;
+                    font-size: 22px;
+                    margin-bottom: 6px;
                 }
 
                 .subtitle-container {
-                    display: none;
+                    display: block;
+                    margin-bottom: 10px;
+
+                    .subtitle-placeholder,
+                    .subtitle-animated {
+                        font-size: 10px;
+                        line-height: 1.35;
+                    }
                 }
 
                 .hero-actions {
@@ -634,8 +642,8 @@
 
                     .btn-primary,
                     .btn-secondary {
-                        padding: 9px 14px;
-                        font-size: 12.5px;
+                        padding: 8px 13px;
+                        font-size: 12px;
                     }
                 }
 
@@ -648,11 +656,11 @@
                 padding: 10px 12px;
 
                 .terminal-topbar {
-                    padding-bottom: 7px;
-                    margin-bottom: 9px;
+                    padding-bottom: 6px;
+                    margin-bottom: 8px;
 
                     .terminal-title {
-                        font-size: 9.5px;
+                        font-size: 9px;
                     }
                 }
 
@@ -660,31 +668,31 @@
                     margin-bottom: 8px;
 
                     .asset-price {
-                        font-size: 20px;
+                        font-size: 19px;
                     }
 
                     .digit-callout {
-                        padding: 4px 9px;
+                        padding: 4px 8px;
 
                         .callout-digit {
-                            font-size: 16px;
+                            font-size: 15px;
                         }
                     }
                 }
 
                 .digit-bars-grid {
-                    height: 82px;
+                    height: 76px;
                     gap: 4px;
                     padding: 6px;
-                    margin-bottom: 8px;
+                    margin-bottom: 6px;
 
                     .digit-bar-track {
-                        height: 44px;
+                        height: 40px;
                     }
                 }
 
                 .terminal-footer-bar {
-                    font-size: 9.5px;
+                    font-size: 9px;
                 }
             }
         }
