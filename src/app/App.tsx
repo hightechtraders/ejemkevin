@@ -35,8 +35,8 @@ const router = createBrowserRouter(
                 <Suspense
                     fallback={
                         <TradingPreloader 
-                            appName="TraderScore" 
-                            subtitle="TraderScore Trading Workspace" 
+                            appName="Traderejem" 
+                            subtitle="Traderejem Trading Workspace" 
                             minLoadingTime={7000} 
                         />
                     }
