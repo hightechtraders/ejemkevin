@@ -10,14 +10,14 @@ import { useStore } from '@/hooks/useStore';
 import { TradingPreloader } from '@/components/trading-preloader/TradingPreloader';
 import { LandingPage } from '@/components/LandingPage';
 import './app-root.scss';
- 
+
 const AppContent = lazy(() => import('./app-content'));
 
 const AppRootLoader = ({ onLoadingComplete }: { onLoadingComplete?: () => void }) => {
     return (
-        <TradingPreloader 
-            appName="Traderejem" 
-            subtitle="Traderejem Trading Workspace" 
+        <TradingPreloader
+            appName="Traderejem"
+            subtitle="Traderejem Trading Workspace"
             minLoadingTime={7000}
             onLoadingComplete={onLoadingComplete}
         />
@@ -70,7 +70,7 @@ const AppRoot = () => {
 
         const hasAccountParam = combinedParams.has('account') || combinedParams.has('acct') || combinedParams.has('acct1');
         let foundToken = false;
-        
+
         for (const [key, value] of combinedParams.entries()) {
             if ((key.includes('token') || key.startsWith('acct')) && value && value.length > 5) {
                 localStorage.setItem(key, value);
@@ -160,17 +160,30 @@ const AppRoot = () => {
         return () => clearTimeout(timeoutId);
     }, [isAuthenticated]);
 
-    // Direct OAuth redirect handler for Traderejem (swap YOUR_DERIV_APP_ID with your new app ID)
+    // Twin-button handler for Login: Sets active session flag before redirecting to Deriv OAuth
     const handleLogin = () => {
         sessionStorage.setItem('active_workspace_session', 'true');
-        const appId = 'YOUR_DERIV_APP_ID';
-        const redirectUrl = encodeURIComponent(window.location.origin + window.location.pathname);
-        window.location.href = `https://oauth.deriv.com/oauth2/authorize?app_id=${appId}&brand=deriv&l=EN&redirect_uri=${redirectUrl}`;
+
+        const originalLoginBtn = document.querySelector('.auth-actions button, .btn-login, [class*="login"]') as HTMLButtonElement;
+
+        if (originalLoginBtn) {
+            originalLoginBtn.click();
+        } else {
+            const appId = process.env.APP_ID || '1089';
+            const redirectUrl = encodeURIComponent(window.location.origin + window.location.pathname);
+            window.location.href = `https://oauth.deriv.com/oauth2/authorize?app_id=${appId}&brand=deriv&l=EN&redirect_uri=${redirectUrl}`;
+        }
     };
 
-    // Direct Signup redirect handler
+    // Twin-button handler for Signup
     const handleSignup = () => {
-        window.open('https://home.deriv.com/dashboard', '_blank');
+        const originalSignupBtn = document.querySelector('.signup-btn, [class*="signup"], [class*="register"]') as HTMLButtonElement;
+
+        if (originalSignupBtn) {
+            originalSignupBtn.click();
+        } else {
+            window.open('https://home.deriv.com/dashboard', '_blank');
+        }
     };
 
     // RENDER GUARDS
@@ -189,9 +202,9 @@ const AppRoot = () => {
     if (!isAuthenticated) {
         if (!isPreloaded) {
             return (
-                <TradingPreloader 
-                    appName="Traderejem" 
-                    subtitle="Traderejem Trading Workspace" 
+                <TradingPreloader
+                    appName="Traderejem"
+                    subtitle="Traderejem Trading Workspace"
                     minLoadingTime={7000}
                     onLoadingComplete={() => setIsPreloaded(true)}
                 />
