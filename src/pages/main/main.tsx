@@ -1523,7 +1523,12 @@ const AppWrapper = observer(() => {
                                 }
                                 id='id-tutorials'
                             >
-                                <div className='free-bots-container'>
+                                <div
+                                    className='free-bots-container'
+                                    style={{
+                                        paddingBottom: isDesktop ? '160px' : '96px',
+                                    }}
+                                >
                                     <div className='free-bots-toolbar'>
                                         <label
                                             style={{
@@ -1558,7 +1563,12 @@ const AppWrapper = observer(() => {
                                     </div>
 
                                     {is_card_visible ? (
-                                        <div className='trj-bots-ledger'>
+                                        <div
+                                            className='trj-bots-ledger'
+                                            style={{
+                                                paddingBottom: isDesktop ? '120px' : '64px',
+                                            }}
+                                        >
                                             {working_strategies.map((bot, index) => {
                                                 const isComingSoon = Boolean(bot.comingSoon);
                                                 const isSelected = !isComingSoon && active_free_bot_id === bot.id;
@@ -1596,7 +1606,7 @@ const AppWrapper = observer(() => {
                                                             </div>
                                                         </div>
 
-                                                        <div className='trj-bot-row__telemetry'>
+                                                        <div className='trj-bot-row__telemetry' style={{ minWidth: 0 }}>
                                                             <div className='trj-bot-row__rate-head'>
                                                                 <span>{isComingSoon ? 'QUEUED' : 'WIN RATE'}</span>
                                                                 <strong>{isComingSoon ? 'SOON' : bot.confidence}</strong>
