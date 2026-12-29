@@ -1558,61 +1558,75 @@ const AppWrapper = observer(() => {
                                     </div>
 
                                     {is_card_visible ? (
-                                        <div className='free-bots-grid'>
+                                        <div className='trj-bots-ledger'>
                                             {working_strategies.map((bot, index) => {
                                                 const isComingSoon = Boolean(bot.comingSoon);
                                                 const isSelected = !isComingSoon && active_free_bot_id === bot.id;
+                                                const winRateNum = Math.max(
+                                                    0,
+                                                    Math.min(100, parseFloat(bot.confidence) || 0)
+                                                );
 
                                                 return (
-                                                    <div
-                                                        className={classNames('free-bots-card', {
-                                                            'free-bots-card--active': isSelected,
-                                                            'free-bots-card--coming-soon': isComingSoon,
+                                                    <article
+                                                        className={classNames('trj-bot-row', {
+                                                            'trj-bot-row--active': isSelected,
+                                                            'trj-bot-row--coming-soon': isComingSoon,
                                                         })}
                                                         key={bot.id}
                                                     >
-                                                        <div className='free-bots-header'>
-                                                            <span className='strategy-tag'>STRATEGY #{index + 1}</span>
-                                                            <span className='confidence-badge'>
-                                                                {isComingSoon ? 'COMING SOON' : `WIN RATE ${bot.confidence}`}
-                                                            </span>
-                                                        </div>
+                                                        <div className='trj-bot-row__main'>
+                                                            <div className='trj-bot-row__eyebrow'>
+                                                                <span className='trj-bot-row__code'>
+                                                                    BOT_{String(index + 1).padStart(2, '0')}
+                                                                </span>
+                                                                <span className='trj-bot-row__market'>
+                                                                    {selected_free_bot_market}
+                                                                </span>
+                                                                <span className='trj-bot-row__contract'>
+                                                                    {bot.contractType}
+                                                                </span>
+                                                            </div>
 
-                                                        <div className='free-bots-body'>
-                                                            <h4 className='strategy-title'>{bot.strategyName}</h4>
-                                                            <div className='strategy-details'>
-                                                                <span className='market-name'>{bot.contractType}</span>
-                                                                {bot.barrierLabel && (
-                                                                    <>
-                                                                        <span className='dot-separator'>•</span>
-                                                                        <span>{bot.barrierLabel}</span>
-                                                                    </>
-                                                                )}
-                                                                {bot.durationLabel && (
-                                                                    <>
-                                                                        <span className='dot-separator'>•</span>
-                                                                        <span>{bot.durationLabel}</span>
-                                                                    </>
-                                                                )}
+                                                            <h4 className='trj-bot-row__title'>{bot.strategyName}</h4>
+
+                                                            <div className='trj-bot-row__specs'>
+                                                                {bot.barrierLabel && <span>Barrier: {bot.barrierLabel}</span>}
+                                                                {bot.durationLabel && <span>Window: {bot.durationLabel}</span>}
                                                             </div>
                                                         </div>
 
-                                                        <button
-                                                            type='button'
-                                                            disabled={isComingSoon}
-                                                            onClick={() => handleRunFreeBot(bot)}
-                                                            className={classNames('free-bots-btn', {
-                                                                'free-bots-btn--active': isSelected,
-                                                                'free-bots-btn--disabled': isComingSoon,
-                                                            })}
-                                                        >
-                                                            {isComingSoon
-                                                                ? 'Coming Soon'
-                                                                : isSelected
-                                                                  ? 'Loaded in Workspace'
-                                                                  : 'Load Bot to Workspace'}
-                                                        </button>
-                                                    </div>
+                                                        <div className='trj-bot-row__telemetry'>
+                                                            <div className='trj-bot-row__rate-head'>
+                                                                <span>{isComingSoon ? 'QUEUED' : 'WIN RATE'}</span>
+                                                                <strong>{isComingSoon ? 'SOON' : bot.confidence}</strong>
+                                                            </div>
+                                                            <div className='trj-bot-row__meter' aria-hidden='true'>
+                                                                <div
+                                                                    className='trj-bot-row__meter-fill'
+                                                                    style={{ width: isComingSoon ? '0%' : `${winRateNum}%` }}
+                                                                />
+                                                            </div>
+                                                        </div>
+
+                                                        <div className='trj-bot-row__action'>
+                                                            <button
+                                                                type='button'
+                                                                disabled={isComingSoon}
+                                                                onClick={() => handleRunFreeBot(bot)}
+                                                                className={classNames('trj-bot-row__btn', {
+                                                                    'trj-bot-row__btn--active': isSelected,
+                                                                    'trj-bot-row__btn--disabled': isComingSoon,
+                                                                })}
+                                                            >
+                                                                {isComingSoon
+                                                                    ? 'Coming Soon'
+                                                                    : isSelected
+                                                                      ? 'Loaded'
+                                                                      : 'Load Bot'}
+                                                            </button>
+                                                        </div>
+                                                    </article>
                                                 );
                                             })}
                                         </div>
