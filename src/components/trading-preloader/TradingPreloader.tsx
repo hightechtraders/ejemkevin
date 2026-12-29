@@ -12,243 +12,210 @@ interface TradingPreloaderProps {
 }
 
 const LOADING_STEPS = [
-    'Establishing secure WebSocket connection...',
-    'Calibrating synthetic volatility feed indices...',
-    'Initializing Traderejem digit matrix engine...',
-    'Mounting workspace components...',
+    'Opening Deriv WebSocket channel...',
+    'Syncing R_100 & 1HZ75V digit bins...',
+    'Arming circuit-breaker thresholds...',
+    'Handing control to Traderejem...',
 ];
+
+const DIGITS = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 
 export const TradingPreloader: React.FC<TradingPreloaderProps> = ({
     appName = 'Traderejem',
-    subtitle = 'LIVE DIGIT MATRIX · DERIV WORKSPACE',
+    subtitle = 'SYNTHETIC EXECUTION ENGINE',
     minLoadingTime = 7000,
     onLoadingComplete,
 }) => {
-    const rainCanvasRef = useRef<HTMLCanvasElement | null>(null);
+    const scopeCanvasRef = useRef<HTMLCanvasElement | null>(null);
     const overlayRef = useRef<HTMLDivElement | null>(null);
     const progressFillRef = useRef<HTMLDivElement | null>(null);
     const percentageTextRef = useRef<HTMLSpanElement | null>(null);
     const statusTextRef = useRef<HTMLSpanElement | null>(null);
-    const stepBadgeRef = useRef<HTMLSpanElement | null>(null);
+    const binsRef = useRef<Array<HTMLDivElement | null>>([]);
+    const ratioRef = useRef<number>(0);
 
-    // 1. Delta-time stabilized background ticker canvas (Cyan + Mint/Emerald)
+    // 1. Horizontal tick-oscilloscope canvas (distinct from falling ticker rain)
     useEffect(() => {
-        const canvas = rainCanvasRef.current;
+        const canvas = scopeCanvasRef.current;
         if (!canvas) return;
         const ctx = canvas.getContext('2d', { alpha: true });
         if (!ctx) return;
 
         let animationFrameId: number;
+        let phase = 0;
         let lastTime = performance.now();
 
-        const setCanvasSize = () => {
-            if (!canvas) return;
+        const resize = () => {
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            canvas.width = window.innerWidth * dpr;
-            canvas.height = window.innerHeight * dpr;
+            const rect = canvas.getBoundingClientRect();
+            const w = Math.max(rect.width, 1);
+            const h = Math.max(rect.height, 1);
+            canvas.width = w * dpr;
+            canvas.height = h * dpr;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         };
-        setCanvasSize();
-        window.addEventListener('resize', setCanvasSize);
+        resize();
+        window.addEventListener('resize', resize);
 
-        const symbols = [
-            'R_100',
-            'R_25',
-            'BOOM1000',
-            'CRASH500',
-            '1HZ75V',
-            '+2.15%',
-            '-0.65%',
-            'DIGIT_9',
-            'OVER_2',
-            '84%',
-        ];
-        const drops: Array<{
-            x: number;
-            y: number;
-            speed: number;
-            char: string;
-            opacity: number;
-            isEmerald: boolean;
-        }> = [];
-        const dropCount = window.innerWidth < 768 ? 48 : 90;
-
-        for (let i = 0; i < dropCount; i++) {
-            const char = symbols[Math.floor(Math.random() * symbols.length)];
-            drops.push({
-                x: Math.random() * window.innerWidth,
-                y: Math.random() * window.innerHeight,
-                speed: Math.random() * 55 + 70,
-                char,
-                opacity: Math.random() * 0.35 + 0.14,
-                isEmerald: char.startsWith('+') || char.includes('84%') || char.includes('OVER'),
-            });
-        }
-
-        const render = (now: number) => {
+        const draw = (now: number) => {
             const dt = Math.min((now - lastTime) / 1000, 0.05);
             lastTime = now;
+            phase += dt * 3.2;
 
-            ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-            ctx.font = '11px "JetBrains Mono", monospace';
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const w = canvas.width / dpr;
+            const h = canvas.height / dpr;
 
-            for (let i = 0; i < drops.length; i++) {
-                const drop = drops[i];
-                drop.y += drop.speed * dt;
+            ctx.clearRect(0, 0, w, h);
 
-                if (drop.y > window.innerHeight + 20) {
-                    drop.y = -20;
-                    drop.x = Math.random() * window.innerWidth;
-                    const nextChar = symbols[Math.floor(Math.random() * symbols.length)];
-                    drop.char = nextChar;
-                    drop.isEmerald =
-                        nextChar.startsWith('+') ||
-                        nextChar.includes('84%') ||
-                        nextChar.includes('OVER');
-                }
+            // Baseline reference
+            ctx.strokeStyle = 'rgba(34, 211, 238, 0.14)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(0, h * 0.5);
+            ctx.lineTo(w, h * 0.5);
+            ctx.stroke();
 
-                ctx.fillStyle = drop.isEmerald
-                    ? `rgba(16, 185, 129, ${drop.opacity})`
-                    : `rgba(34, 211, 238, ${drop.opacity})`;
-
-                ctx.fillText(drop.char, Math.round(drop.x), Math.round(drop.y));
+            // Primary cyan signal trace
+            ctx.strokeStyle = 'rgba(34, 211, 238, 0.72)';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            for (let x = 0; x <= w; x += 4) {
+                const nx = x / w;
+                const env = Math.sin(nx * Math.PI);
+                const wave =
+                    Math.sin(x * 0.045 - phase) * 0.55 +
+                    Math.sin(x * 0.11 + phase * 1.4) * 0.25 +
+                    Math.cos(x * 0.02 + phase * 0.5) * 0.2;
+                const y = h * 0.5 + wave * env * (h * 0.38);
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
             }
+            ctx.stroke();
 
-            animationFrameId = requestAnimationFrame(render);
+            // Secondary emerald harmonic
+            ctx.strokeStyle = 'rgba(16, 185, 129, 0.42)';
+            ctx.lineWidth = 1.1;
+            ctx.beginPath();
+            for (let x = 0; x <= w; x += 6) {
+                const y = h * 0.5 + Math.sin(x * 0.07 + phase * 1.9) * (h * 0.18);
+                if (x === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+
+            animationFrameId = requestAnimationFrame(draw);
         };
 
-        animationFrameId = requestAnimationFrame(render);
-
+        animationFrameId = requestAnimationFrame(draw);
         return () => {
-            window.removeEventListener('resize', setCanvasSize);
+            window.removeEventListener('resize', resize);
             cancelAnimationFrame(animationFrameId);
         };
     }, []);
 
-    // 2. GPU-composited progress bar & monotonic counter
+    // 2. Progress rail, digit-bin calibration, and fade-out completion
     useEffect(() => {
         const startTime = performance.now();
         let animationFrameId: number;
         let lastStepIndex = -1;
-        let lastDisplayedPct = -1;
+        let lastPct = -1;
         let completed = false;
 
-        const updateCounter = (now: number) => {
-            const elapsed = now - startTime;
-            const rawRatio = Math.min(elapsed / minLoadingTime, 1);
-            const progress = Math.floor(rawRatio * 100);
+        const tick = (now: number) => {
+            const rawRatio = Math.min((now - startTime) / minLoadingTime, 1);
+            ratioRef.current = rawRatio;
+            const pct = Math.floor(rawRatio * 100);
 
             if (progressFillRef.current) {
                 progressFillRef.current.style.transform = `scaleX(${rawRatio})`;
             }
-            if (percentageTextRef.current && progress !== lastDisplayedPct) {
-                lastDisplayedPct = progress;
-                percentageTextRef.current.textContent = `${progress}%`;
+            if (percentageTextRef.current && pct !== lastPct) {
+                lastPct = pct;
+                percentageTextRef.current.textContent = `${pct}%`;
             }
-            if (statusTextRef.current) {
-                const stepIndex = progress < 30 ? 0 : progress < 60 ? 1 : progress < 85 ? 2 : 3;
-                if (stepIndex !== lastStepIndex) {
-                    lastStepIndex = stepIndex;
-                    statusTextRef.current.textContent = LOADING_STEPS[stepIndex];
-                    if (stepBadgeRef.current) {
-                        stepBadgeRef.current.textContent = `0${stepIndex + 1}/04`;
-                    }
-                }
+
+            const stepIndex = pct < 28 ? 0 : pct < 58 ? 1 : pct < 86 ? 2 : 3;
+            if (stepIndex !== lastStepIndex && statusTextRef.current) {
+                lastStepIndex = stepIndex;
+                statusTextRef.current.textContent = LOADING_STEPS[stepIndex];
+            }
+
+            // Light up digit calibration bins progressively
+            const litCount = Math.ceil(rawRatio * DIGITS.length);
+            for (let i = 0; i < DIGITS.length; i++) {
+                const el = binsRef.current[i];
+                if (!el) continue;
+                const isLit = i < litCount;
+                const isActive = i === litCount - 1 && rawRatio < 1;
+                el.dataset.state = isActive ? 'active' : isLit ? 'ready' : 'idle';
             }
 
             if (rawRatio < 1) {
-                animationFrameId = requestAnimationFrame(updateCounter);
+                animationFrameId = requestAnimationFrame(tick);
             } else if (!completed) {
                 completed = true;
                 window.setTimeout(() => {
-                    if (overlayRef.current) {
-                        overlayRef.current.classList.add('fade-out');
-                    }
+                    overlayRef.current?.classList.add('fade-out');
                     window.setTimeout(() => {
-                        if (onLoadingComplete) {
-                            onLoadingComplete();
-                        }
+                        onLoadingComplete?.();
                     }, 600);
                 }, 200);
             }
         };
 
-        animationFrameId = requestAnimationFrame(updateCounter);
-
+        animationFrameId = requestAnimationFrame(tick);
         return () => cancelAnimationFrame(animationFrameId);
     }, [minLoadingTime, onLoadingComplete]);
 
     return (
-        <div ref={overlayRef} className="trading-preloader-overlay">
-            <div className="preloader-grid-bg" />
-            <canvas ref={rainCanvasRef} className="market-rain-canvas" />
-            <div className="preloader-glow-orb orb-1" />
-            <div className="preloader-glow-orb orb-2" />
+        <div ref={overlayRef} className="trading-preloader-overlay trj-boot-console">
+            <div className="trj-scanline-backdrop" />
 
-            <div className="preloader-card">
-                <div className="preloader-pill">
-                    <span className="pill-dot" />
-                    <span>AUTHORIZED DERIV PARTNER</span>
+            <div className="trj-console-frame">
+                <div className="trj-console-topbar">
+                    <div className="trj-brand-group">
+                        <span className="trj-beacon" />
+                        <span className="trj-app-name">{appName}</span>
+                        <span className="trj-subtitle">{subtitle}</span>
+                    </div>
+                    <span ref={percentageTextRef} className="trj-pct">
+                        0%
+                    </span>
                 </div>
 
-                <div className="brand-emblem">
-                    <div className="pulse-ring" />
-                    <div className="inner-core">
-                        <svg
-                            className="terminal-icon"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
+                <div className="trj-scope-wrap">
+                    <div className="trj-scope-meta">
+                        <span>TICK_SCOPE // WS_V3</span>
+                        <span className="trj-live-tag">CALIBRATING</span>
+                    </div>
+                    <canvas ref={scopeCanvasRef} className="trj-scope-canvas" />
+                </div>
+
+                <div className="trj-bins-row" aria-hidden="true">
+                    {DIGITS.map((digit, idx) => (
+                        <div
+                            key={digit}
+                            ref={(node) => {
+                                binsRef.current[idx] = node;
+                            }}
+                            className="trj-bin"
+                            data-state="idle"
                         >
-                            <path
-                                d="M12 2L2 7L12 12L22 7L12 2Z"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                            />
-                            <path
-                                d="M2 17L12 22L22 17"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                            />
-                            <path
-                                d="M2 12L12 17L22 12"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                            />
-                        </svg>
-                    </div>
+                            <span>{digit}</span>
+                        </div>
+                    ))}
                 </div>
 
-                <div className="preloader-titles">
-                    <h1>{appName}</h1>
-                    <p>{subtitle}</p>
+                <div className="trj-rail-track">
+                    <div ref={progressFillRef} className="trj-rail-fill" />
                 </div>
 
-                <div className="progress-container">
-                    <div className="progress-top-row">
-                        <span ref={stepBadgeRef} className="step-tag">
-                            01/04
-                        </span>
-                        <span ref={percentageTextRef} className="percentage-text">
-                            0%
-                        </span>
-                    </div>
-
-                    <div className="progress-track">
-                        <div ref={progressFillRef} className="progress-fill" />
-                    </div>
-
-                    <div className="progress-meta">
-                        <span ref={statusTextRef} className="status-text">
-                            {LOADING_STEPS[0]}
-                        </span>
-                    </div>
+                <div className="trj-footer-row">
+                    <span className="trj-caret">&gt;_</span>
+                    <span ref={statusTextRef} className="trj-status">
+                        {LOADING_STEPS[0]}
+                    </span>
                 </div>
             </div>
         </div>
