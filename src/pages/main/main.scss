@@ -51,10 +51,12 @@
         flex-direction: column;
 
         > div,
-        .dc-tabs {
+        .dc-tabs,
+        .dc-tabs__content-holder {
             position: relative;
             display: flex;
             flex-direction: column;
+            flex: 1 1 auto;
             height: 100%;
             min-height: 0;
         }
@@ -179,14 +181,17 @@
                 background: var(--general-main-1);
                 flex: 1 1 auto;
                 min-height: 0;
+                height: 100%;
                 overflow-y: auto !important;
                 -webkit-overflow-scrolling: touch;
-                overscroll-behavior: contain;
+                overscroll-behavior-y: contain;
+                scroll-padding-bottom: calc(9rem + env(safe-area-inset-bottom));
+                padding-bottom: 0;
                 box-sizing: border-box;
 
                 @include mobile-or-tablet-screen {
                     width: 100%;
-                    padding-bottom: 2rem;
+                    padding-bottom: calc(2rem + env(safe-area-inset-bottom));
 
                     &--no-result {
                         @include flex-center;
@@ -901,7 +906,7 @@ joyride-content {
    ========================================== */
 
 .free-bots-container {
-    padding: 1.2rem 1.4rem 7rem;
+    padding: 1.2rem 1.4rem 3rem;
     width: 100%;
     max-width: 1120px;
     margin: 0 auto;
@@ -911,8 +916,22 @@ joyride-content {
     height: auto !important;
     max-height: none !important;
 
+    @include desktop-screen {
+        #id-tutorials & {
+            max-width: calc(100% - 26rem);
+            margin-left: 0;
+        }
+    }
+
     @include mobile-or-tablet-screen {
-        padding: 0.75rem 0.75rem 8.5rem;
+        padding: 0.75rem 0.75rem 3.5rem;
+    }
+}
+
+@include desktop-screen {
+    #id-tutorials .free-bots-container {
+        max-width: calc(100% - 26rem);
+        margin-left: 0;
     }
 }
 
@@ -950,6 +969,17 @@ joyride-content {
     gap: 0.65rem;
     width: 100%;
     box-sizing: border-box;
+
+    &::after {
+        content: '';
+        display: block;
+        height: calc(8.5rem + env(safe-area-inset-bottom));
+        flex-shrink: 0;
+
+        @include desktop-screen {
+            height: 6.5rem;
+        }
+    }
 }
 
 .trj-bot-row {
