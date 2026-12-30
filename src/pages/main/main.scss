@@ -1598,3 +1598,140 @@ input[type='range'] {
         transform: translateY(-3px) !important;
     }
 }
+/* =========================================================
+   UNIFIED LANDING-MATCHED ACCENTS (TABS, RUN, COPY, SLIDERS)
+   ========================================================= */
+$trj-cyan: #00d8ff;
+$trj-cyan-bright: #38e8ff;
+$trj-cyan-deep: #0284c7;
+$trj-crimson: #ff2e55;
+
+.main {
+    &__container {
+        .dc-tabs {
+            &__active-line {
+                background-color: $trj-cyan !important;
+                box-shadow: 0 0 10px rgba(0, 216, 255, 0.55);
+            }
+
+            &__active {
+                background: rgba(0, 216, 255, 0.14) !important;
+                color: $trj-cyan-bright !important;
+
+                svg {
+                    fill: $trj-cyan-bright !important;
+                }
+
+                @include mobile-or-tablet-screen {
+                    border-bottom-color: $trj-cyan !important;
+                }
+            }
+
+            &__list {
+                background: rgba(0, 216, 255, 0.06);
+                border-color: rgba(56, 232, 255, 0.25);
+
+                @include mobile-or-tablet-screen {
+                    border-color: $trj-cyan !important;
+                    box-shadow: 0 0 0 2px rgba(0, 216, 255, 0.18) !important;
+                }
+            }
+
+            &__item:not(.dc-tabs__active) {
+                @media (hover: hover) and (pointer: fine) {
+                    &:hover {
+                        color: $trj-cyan-bright !important;
+                        background: rgba(0, 216, 255, 0.12) !important;
+
+                        svg {
+                            fill: $trj-cyan-bright !important;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    &__run-strategy-wrapper,
+    .dashboard__run-strategy-wrapper {
+        .animation__button#db-animation__run-button,
+        .animation__button {
+            background: linear-gradient(180deg, #16d6ff 0%, #00a8e8 100%) !important;
+            color: #04121a !important;
+            font-weight: 800 !important;
+            box-shadow: 0 0 1.4rem rgba(0, 216, 255, 0.32) !important;
+        }
+
+        .animation__button#db-animation__stop-button {
+            background: linear-gradient(180deg, #ff3b62 0%, #d91b42 100%) !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 1.4rem rgba(255, 46, 85, 0.32) !important;
+        }
+    }
+}
+
+.animation__wrapper,
+.run-panel,
+.dashboard {
+    .animation__button#db-animation__run-button {
+        background: linear-gradient(180deg, #16d6ff 0%, #00a8e8 100%) !important;
+        color: #04121a !important;
+        font-weight: 800 !important;
+        box-shadow: 0 0 1.5rem rgba(0, 216, 255, 0.32) !important;
+    }
+
+    .animation__button#db-animation__stop-button {
+        background: linear-gradient(180deg, #ff3b62 0%, #d91b42 100%) !important;
+        color: #ffffff !important;
+    }
+}
+
+/* Copy Trading & Free Bots inputs, pills, and selects */
+#id-copy-trading,
+.free-bots-container {
+    .market-name {
+        border: 1px solid rgba(56, 232, 255, 0.35) !important;
+        background: rgba(0, 216, 255, 0.1) !important;
+        color: #dffaff !important;
+    }
+
+    input[type='number'],
+    input[type='text'],
+    select {
+        background: rgba(11, 27, 38, 0.9) !important;
+        border: 1.5px solid rgba(56, 232, 255, 0.32) !important;
+        color: var(--text-prominent) !important;
+
+        &:focus {
+            border-color: $trj-cyan-bright !important;
+            box-shadow: 0 0 0 2px rgba(0, 216, 255, 0.22) !important;
+        }
+    }
+
+    select {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2338e8ff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") !important;
+    }
+}
+
+/* Stake multiplier range slider */
+input[type='range'] {
+    background-color: rgba(0, 216, 255, 0.28) !important;
+    border: 1px solid rgba(56, 232, 255, 0.52) !important;
+
+    &::-webkit-slider-thumb {
+        background-color: $trj-cyan-bright !important;
+        border: 1.5px solid #04121a !important;
+        box-shadow: 0 0 8px rgba(0, 216, 255, 0.85) !important;
+    }
+
+    &::-moz-range-track {
+        background-color: rgba(0, 216, 255, 0.28) !important;
+        border: 1px solid rgba(56, 232, 255, 0.52) !important;
+    }
+
+    &::-moz-range-thumb {
+        background-color: $trj-cyan-bright !important;
+        border: 1.5px solid #04121a !important;
+        box-shadow: 0 0 8px rgba(0, 216, 255, 0.85) !important;
+    }
+}
