@@ -93,8 +93,8 @@ export const TradingPreloader: React.FC<TradingPreloaderProps> = ({
             }
             ctx.stroke();
 
-            // Secondary emerald harmonic
-            ctx.strokeStyle = 'rgba(16, 185, 129, 0.42)';
+            // Secondary sky/cobalt harmonic
+            ctx.strokeStyle = 'rgba(2, 132, 199, 0.55)';
             ctx.lineWidth = 1.1;
             ctx.beginPath();
             for (let x = 0; x <= w; x += 6) {
