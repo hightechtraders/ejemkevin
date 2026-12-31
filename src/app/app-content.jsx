@@ -24,6 +24,8 @@ import './app.scss';
 import 'react-toastify/dist/ReactToastify.css';
 import '../components/bot-notification/bot-notification.scss';
 
+const BOOT_LATCH_KEY = 'trj_booted_v1';
+
 const AppContent = observer(() => {
     const [is_api_initialized, setIsApiInitialized] = React.useState(false);
     const [is_loading, setIsLoading] = React.useState(true);
@@ -35,6 +37,9 @@ const AppContent = observer(() => {
     const { recovered_transactions, recoverPendingContracts } = transactions;
     const is_subscribed_to_msg_listener = React.useRef(false);
     const msg_listener = React.useRef(null);
+    const has_loaded_symbols_ref = React.useRef(false);
+    const symbol_interval_ref = React.useRef(null);
+    const is_mounted_ref = React.useRef(true);
     const { connectionStatus } = useApiBase();
 
     // Initialize dev mode keyboard shortcuts
@@ -53,15 +58,22 @@ const AppContent = observer(() => {
 
     useLiveChat(livechat_client_information);
 
-    // NOTE: Disabled Intercom until further notice
-    // const token = V2GetActiveToken() ?? null;
-    // useIntercom(token);
+    useEffect(() => {
+        is_mounted_ref.current = true;
+        return () => {
+            is_mounted_ref.current = false;
+            if (symbol_interval_ref.current) {
+                clearInterval(symbol_interval_ref.current);
+                symbol_interval_ref.current = null;
+            }
+        };
+    }, []);
 
     useEffect(() => {
         if (connectionStatus === CONNECTION_STATUS.OPENED) {
             setIsApiInitialized(true);
             common.setSocketOpened(true);
-        } else if (connectionStatus !== CONNECTION_STATUS.OPENED) {
+        } else {
             common.setSocketOpened(false);
         }
     }, [common, connectionStatus]);
@@ -93,9 +105,6 @@ const AppContent = observer(() => {
     }, []);
 
     React.useEffect(() => {
-        // Check if api is initialized and then subscribe to the api messages
-        // Also we should only subscribe to the messages once user is logged in
-        // And is not already subscribed to the messages
         if (!is_subscribed_to_msg_listener.current && client.is_logged_in && is_api_initialized && api_base?.api) {
             is_subscribed_to_msg_listener.current = true;
             msg_listener.current = api_base.api.onMessage()?.subscribe(handleMessage);
@@ -108,63 +117,90 @@ const AppContent = observer(() => {
         };
     }, [is_api_initialized, client.is_logged_in, client.loginid, handleMessage, connectionStatus]);
 
-    const init = () => {
+    const init = React.useCallback(() => {
         ServerTime.init(common);
         app.setDBotEngineStores();
         ApiHelpers.setInstance(app.api_helpers_store);
         import('@/utils/gtm').then(({ default: GTM }) => {
             GTM.init(store);
         });
-    };
+    }, [app, common, store]);
 
-    const changeActiveSymbolLoadingState = () => {
+    const changeActiveSymbolLoadingState = React.useCallback(() => {
         init();
+
+        if (symbol_interval_ref.current) {
+            clearInterval(symbol_interval_ref.current);
+            symbol_interval_ref.current = null;
+        }
 
         const retrieveActiveSymbols = () => {
             const { active_symbols } = ApiHelpers.instance;
 
-            active_symbols.retrieveActiveSymbols(true).then(() => {
-                setIsLoading(false);
-            });
+            active_symbols
+                .retrieveActiveSymbols(true)
+                .then(() => {
+                    if (!is_mounted_ref.current) return;
+                    has_loaded_symbols_ref.current = true;
+                    try {
+                        sessionStorage.setItem(BOOT_LATCH_KEY, '1');
+                    } catch {
+                        // Ignore storage quota / privacy mode errors
+                    }
+                    setIsLoading(false);
+                })
+                .catch(() => {
+                    if (!is_mounted_ref.current) return;
+                    setIsLoading(false);
+                });
         };
 
         if (ApiHelpers?.instance?.active_symbols) {
             retrieveActiveSymbols();
         } else {
-            // This is a workaround to fix the issue where the active symbols are not loaded immediately
-            // when the API is initialized. Should be replaced with RxJS pubsub
-            const intervalId = setInterval(() => {
+            symbol_interval_ref.current = setInterval(() => {
                 if (ApiHelpers?.instance?.active_symbols) {
-                    clearInterval(intervalId);
+                    clearInterval(symbol_interval_ref.current);
+                    symbol_interval_ref.current = null;
                     retrieveActiveSymbols();
                 }
             }, 1000);
         }
-    };
+    }, [init]);
 
     React.useEffect(() => {
         if (is_api_initialized) {
             init();
-            setIsLoading(true);
+            if (!has_loaded_symbols_ref.current) {
+                setIsLoading(true);
+            }
             if (!client.is_logged_in) {
                 changeActiveSymbolLoadingState();
             }
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [is_api_initialized]);
+    }, [is_api_initialized, client.is_logged_in, init, changeActiveSymbolLoadingState]);
 
     React.useEffect(() => {
         if (client.is_logged_in && is_api_initialized) {
             changeActiveSymbolLoadingState();
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [is_api_initialized, client.loginid]);
+    }, [is_api_initialized, client.loginid, changeActiveSymbolLoadingState]);
 
     if (common?.error) return null;
 
-    return is_loading ? (
-        <ChunkLoader message={localize('Initializing Deriv Bot account...')} />
-    ) : (
+    const alreadyBootedInSession = (() => {
+        try {
+            return sessionStorage.getItem(BOOT_LATCH_KEY) === '1';
+        } catch {
+            return false;
+        }
+    })();
+
+    if (is_loading && !has_loaded_symbols_ref.current && !alreadyBootedInSession) {
+        return <ChunkLoader message={localize('Initializing Deriv Bot account...')} />;
+    }
+
+    return (
         <AuthLoadingWrapper>
             <ThemeProvider theme={is_dark_mode_on ? 'dark' : 'light'}>
                 <BlocklyLoading />
