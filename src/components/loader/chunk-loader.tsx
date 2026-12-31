@@ -5,7 +5,7 @@ export default function ChunkLoader({ message, onLoaded }: { message?: string; o
     return (
         <TradingPreloader 
             appName="TraderScore" 
-            subtitle="TraderScore Neural Trading Workspace" 
+            subtitle="Traderejem live digit matrix" 
             minLoadingTime={6000} 
             onComplete={onLoaded}
         />
