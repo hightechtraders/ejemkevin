@@ -8,7 +8,7 @@
     width: 100vw;
     height: 100dvh;
     background:
-        radial-gradient(ellipse at 50% 0%, rgba(6, 182, 212, 0.14) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 0%, rgba(0, 216, 255, 0.16) 0%, transparent 55%),
         linear-gradient(180deg, #070c14 0%, #030712 100%);
     display: flex;
     align-items: center;
@@ -47,8 +47,8 @@
     width: 100%;
     max-width: 520px;
     background: rgba(8, 13, 22, 0.94);
-    border: 1px solid rgba(34, 211, 238, 0.25);
-    border-top: 2px solid #22d3ee;
+    border: 1px solid rgba(56, 232, 255, 0.28);
+    border-top: 2px solid #00d8ff;
     border-radius: 10px;
     padding: 18px 20px 16px;
     box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
@@ -76,8 +76,8 @@
     width: 8px;
     height: 8px;
     border-radius: 2px;
-    background: #10b981;
-    box-shadow: 0 0 10px rgba(16, 185, 129, 0.8);
+    background: #00d8ff;
+    box-shadow: 0 0 10px rgba(0, 216, 255, 0.85);
     flex-shrink: 0;
     animation: trjBlink 1.3s steps(2, start) infinite;
 }
@@ -100,7 +100,7 @@
 }
 
 .trj-pct {
-    color: #22d3ee;
+    color: #38e8ff;
     font-size: 13px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
@@ -125,7 +125,7 @@
 }
 
 .trj-live-tag {
-    color: #10b981;
+    color: #38e8ff;
 }
 
 .trj-scope-canvas {
@@ -154,16 +154,16 @@
 }
 
 .trj-bin[data-state='ready'] {
-    border-color: rgba(16, 185, 129, 0.45);
-    background: rgba(16, 185, 129, 0.14);
-    color: #6ee7b7;
+    border-color: rgba(2, 132, 199, 0.65);
+    background: rgba(2, 132, 199, 0.2);
+    color: #a5f3fc;
 }
 
 .trj-bin[data-state='active'] {
-    border-color: #22d3ee;
-    background: rgba(34, 211, 238, 0.24);
+    border-color: #38e8ff;
+    background: rgba(0, 216, 255, 0.26);
     color: #ecfeff;
-    box-shadow: 0 0 12px rgba(34, 211, 238, 0.35);
+    box-shadow: 0 0 12px rgba(0, 216, 255, 0.4);
 }
 
 .trj-rail-track {
@@ -177,7 +177,7 @@
 .trj-rail-fill {
     width: 100%;
     height: 100%;
-    background: linear-gradient(90deg, #10b981 0%, #22d3ee 100%);
+    background: linear-gradient(90deg, #0284c7 0%, #38e8ff 100%);
     transform: scaleX(0);
     transform-origin: left center;
     will-change: transform;
@@ -193,7 +193,7 @@
 }
 
 .trj-caret {
-    color: #10b981;
+    color: #38e8ff;
     font-weight: 700;
     flex-shrink: 0;
 }
