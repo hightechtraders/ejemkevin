@@ -137,6 +137,18 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onLogin, onSignup }) =
         });
     };
 
+    const handleLoginClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+        e.preventDefault();
+        e.stopPropagation();
+        onLogin();
+    };
+
+    const handleSignupClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+        e.preventDefault();
+        e.stopPropagation();
+        onSignup();
+    };
+
     return (
         <div className="landing-container traderejem-theme single-page" onMouseMove={handleMouseMove}>
             <LiveChartBackground />
@@ -163,11 +175,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onLogin, onSignup }) =
                         <span className="pulse-dot" />
                         <span>DERIV WS v3 · READY</span>
                     </span>
-                    <button className="btn-signup-top" onClick={onSignup}>
+                    <button type="button" className="btn-signup-top" onClick={handleSignupClick}>
                         New Deriv Account
                     </button>
-                    <button className="btn-login-top" onClick={onLogin}>
-                        Launch Terminal
+                    <button type="button" className="btn-login-top" onClick={handleLoginClick}>
+                        Log in
                     </button>
                 </div>
             </header>
@@ -253,14 +265,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onLogin, onSignup }) =
                     </p>
 
                     <div className="hero-actions">
-                        <button className="btn-primary" onClick={onLogin}>
+                        <button type="button" className="btn-primary" onClick={handleLoginClick}>
                             <span>Connect with Deriv OAuth</span>
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                                 <path d="M5 12h14M12 5l7 7-7 7" />
                             </svg>
                         </button>
 
-                        <button onClick={onSignup} className="btn-secondary">
+                        <button type="button" onClick={handleSignupClick} className="btn-secondary">
                             Open Free Demo / Real Account
                         </button>
                     </div>
