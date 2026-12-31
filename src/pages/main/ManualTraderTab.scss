@@ -1,23 +1,32 @@
 @use 'components/shared/styles/constants' as *;
 @use 'components/shared/styles/mixins' as *;
 
+$trj-cyan: #00d8ff;
+$trj-cyan-bright: #38e8ff;
+$trj-cyan-deep: #0284c7;
+$trj-cyan-mid: #00a8e8;
+
 .manual-trader-tab-container {
     width: 100% !important;
-    height: 100% !important;
+    min-height: 100% !important;
+    height: auto !important;
     display: flex !important;
     flex-direction: column !important;
     box-sizing: border-box !important;
-    padding: 1rem 1.5rem 1.5rem 1.5rem !important;
+    padding: 1rem 1.5rem 2.5rem 1.5rem !important;
     background: var(--general-main-1) !important;
     overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
     position: relative;
 
     @include mobile-or-tablet-screen {
-        padding: 6px 10px 16px 10px !important;
-        height: 100% !important;
-        max-height: 100% !important;
-        overflow: hidden !important;
-        overscroll-behavior: none;
+        padding: 6px 10px calc(5.5rem + env(safe-area-inset-bottom)) 10px !important;
+        min-height: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow-y: auto !important;
+        overscroll-behavior: contain;
     }
 
     .manual-trader-wrapper {
@@ -26,27 +35,27 @@
         margin: 0 auto;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
-        flex: 1;
+        justify-content: flex-start;
+        flex: 0 0 auto;
         gap: 12px;
         box-sizing: border-box;
-        padding-bottom: 0.5rem;
+        padding-bottom: 1rem;
         position: relative;
         z-index: 1;
 
         @include mobile-or-tablet-screen {
             justify-content: flex-start !important;
             gap: 8px;
-            padding-bottom: 0 !important;
-            height: 100%;
-            overflow: hidden !important;
+            padding-bottom: 0.75rem !important;
+            height: auto;
+            overflow: visible !important;
         }
     }
 
-    /* Clean Market Dropdown Bar with Faint Emerald Border */
+    /* Clean Market Dropdown Bar with Faint Cyan Border */
     .manual-market-dropdown-bar {
         background: transparent;
-        border: 1px solid rgba(16, 185, 129, 0.2);
+        border: 1px solid rgba(0, 216, 255, 0.24);
         border-radius: 10px;
         position: relative;
         width: fit-content;
@@ -82,7 +91,7 @@
                     color: var(--text-general);
 
                     .banner-highlight {
-                        color: #10b981;
+                        color: $trj-cyan-bright;
                         font-weight: 900;
                         font-size: 0.82rem;
                         margin-left: 4px;
@@ -111,7 +120,7 @@
             right: 0;
             margin-top: 4px;
             background: var(--general-section-1);
-            border: 1px solid rgba(16, 185, 129, 0.3);
+            border: 1px solid rgba(56, 232, 255, 0.34);
             border-radius: 10px;
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
             z-index: 999;
@@ -131,14 +140,14 @@
 
                 @media (hover: hover) and (pointer: fine) {
                     &:hover {
-                        background: rgba(16, 185, 129, 0.15);
-                        color: #10b981;
+                        background: rgba(0, 216, 255, 0.15);
+                        color: $trj-cyan-bright;
                     }
                 }
 
                 &.active {
-                    background: rgba(16, 185, 129, 0.25);
-                    color: #10b981;
+                    background: rgba(0, 216, 255, 0.24);
+                    color: $trj-cyan-bright;
                     font-weight: 900;
                 }
             }
@@ -147,8 +156,8 @@
 
     /* Stabilized Live Scanner Status Banner */
     .manual-status-banner {
-        background: rgba(0, 168, 107, 0.08);
-        border: 1px solid rgba(0, 168, 107, 0.25);
+        background: rgba(0, 216, 255, 0.08);
+        border: 1px solid rgba(56, 232, 255, 0.28);
         padding: 6px 12px;
         border-radius: 10px;
         display: flex;
@@ -174,9 +183,9 @@
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: #00a86b;
+            background: $trj-cyan;
             display: inline-block;
-            box-shadow: 0 0 8px #00a86b;
+            box-shadow: 0 0 8px rgba(0, 216, 255, 0.8);
             flex-shrink: 0;
         }
 
@@ -198,8 +207,8 @@
         .manual-status-badge {
             font-size: 0.65rem;
             font-weight: 800;
-            color: #00a86b;
-            background: rgba(0, 168, 107, 0.15);
+            color: $trj-cyan-bright;
+            background: rgba(0, 216, 255, 0.15);
             padding: 2px 5px;
             border-radius: 4px;
             white-space: nowrap;
@@ -211,9 +220,9 @@
         }
 
         .manual-fire-btn {
-            background: #00a86b;
-            color: #ffffff;
-            border: 1px solid #34d399;
+            background: linear-gradient(180deg, #16d6ff 0%, #00a8e8 100%);
+            color: #04121a;
+            border: 1px solid rgba(125, 243, 255, 0.6);
             border-radius: 6px;
             padding: 4px 10px;
             font-size: 0.72rem;
@@ -221,7 +230,7 @@
             cursor: pointer;
             white-space: nowrap;
             flex-shrink: 0;
-            animation: pulseEmerald 1.2s infinite alternate;
+            animation: pulseCyan 1.2s infinite alternate;
 
             @include mobile-or-tablet-screen {
                 font-size: 0.6rem;
@@ -230,9 +239,9 @@
         }
 
         .manual-arm-btn {
-            background: rgba(99, 102, 241, 0.25);
-            color: #a5b4fc;
-            border: 1px solid #6366f1;
+            background: rgba(2, 132, 199, 0.25);
+            color: #bae6fd;
+            border: 1px solid $trj-cyan-deep;
             border-radius: 6px;
             padding: 4px 10px;
             font-size: 0.72rem;
@@ -295,11 +304,11 @@
         }
 
         &--selected {
-            background: rgba(16, 185, 129, 0.04) !important;
+            background: rgba(0, 216, 255, 0.06) !important;
             border-radius: 8px;
 
             .manual-gauge-circle {
-                border: 2px solid #10b981 !important;
+                border: 2px solid $trj-cyan-bright !important;
             }
         }
     }
@@ -330,7 +339,7 @@
             width: 46px;
             height: 46px;
             border-radius: 50%;
-            border: 2px solid rgba(16, 185, 129, 0.15);
+            border: 2px solid rgba(56, 232, 255, 0.18);
             background: transparent;
             display: flex;
             align-items: center;
@@ -404,8 +413,8 @@
 
     /* Configuration Card matching notebook sketch exactly */
     .manual-unified-config-card {
-        background: rgba(16, 185, 129, 0.03);
-        border: 1px solid rgba(16, 185, 129, 0.2);
+        background: rgba(0, 216, 255, 0.04);
+        border: 1px solid rgba(56, 232, 255, 0.24);
         border-radius: 12px;
         padding: 12px 16px;
         display: grid;
@@ -420,11 +429,10 @@
             grid-template-columns: 1.3fr 1fr 1fr !important;
             padding: 17px 14px !important;
             gap: 15px !important;
-            margin-top: 14px !important; /* Mobile-only: distance from digit circles = 14px */
+            margin-top: 14px !important;
             margin-bottom: 0 !important;
         }
 
-        /* Generic config item styling for top-row elements */
         .config-item {
             display: flex;
             flex-direction: column;
@@ -432,7 +440,6 @@
             text-align: left;
             width: 100%;
 
-            /* Center Target Digit cleanly on both desktop and mobile */
             &:nth-child(2) {
                 align-items: center;
                 text-align: center;
@@ -462,7 +469,7 @@
                 }
 
                 &.highlight-digit {
-                    color: #34d399;
+                    color: $trj-cyan-bright;
                     font-size: 0.95rem;
 
                     @include mobile-or-tablet-screen {
@@ -485,7 +492,7 @@
                 padding: 7px 12px;
                 border-radius: 8px;
                 background: rgba(255, 255, 255, 0.05);
-                border: 1px solid rgba(16, 185, 129, 0.25);
+                border: 1px solid rgba(56, 232, 255, 0.28);
                 width: 100%;
                 box-sizing: border-box;
 
@@ -504,7 +511,7 @@
                 .blueprint-chevron {
                     font-size: 0.85rem;
                     font-weight: 900;
-                    color: #10b981;
+                    color: $trj-cyan-bright;
                     margin-left: 8px;
 
                     @include mobile-or-tablet-screen {
@@ -520,8 +527,8 @@
                 left: 0;
                 right: 0;
                 margin-top: 6px;
-                background: rgba(15, 23, 42, 0.98);
-                border: 1px solid rgba(16, 185, 129, 0.4);
+                background: rgba(11, 27, 38, 0.98);
+                border: 1px solid rgba(56, 232, 255, 0.42);
                 border-radius: 10px;
                 box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
                 z-index: 50;
@@ -539,13 +546,13 @@
                     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 
                     &:hover {
-                        background: rgba(16, 185, 129, 0.15);
-                        color: #34d399;
+                        background: rgba(0, 216, 255, 0.16);
+                        color: $trj-cyan-bright;
                     }
 
                     &.active {
-                        color: #34d399;
-                        background: rgba(16, 185, 129, 0.16);
+                        color: $trj-cyan-bright;
+                        background: rgba(0, 216, 255, 0.18);
                         font-weight: 700;
                     }
                 }
@@ -567,7 +574,7 @@
                 background: transparent !important;
                 border: none !important;
                 box-shadow: none !important;
-                color: #34d399;
+                color: $trj-cyan-bright;
                 font-weight: 900;
                 cursor: pointer;
                 display: flex;
@@ -583,7 +590,7 @@
 
                 &:hover {
                     opacity: 0.75;
-                    color: #10b981;
+                    color: $trj-cyan;
                 }
             }
 
@@ -591,7 +598,7 @@
                 white-space: nowrap;
                 font-size: 0.85rem;
                 font-weight: 900;
-                color: #34d399;
+                color: $trj-cyan-bright;
 
                 @include mobile-or-tablet-screen {
                     font-size: 0.84rem;
@@ -599,7 +606,7 @@
             }
         }
 
-        /* Risk Capital Allocation / Stake Row (Spans full width across all 3 grid columns on row 2) */
+        /* Risk Capital Allocation / Stake Row */
         .config-stake-row {
             grid-column: 1 / -1;
             display: flex;
@@ -642,7 +649,7 @@
                     display: flex;
                     align-items: center;
                     background: var(--general-main-1);
-                    border: 1px solid rgba(16, 185, 129, 0.3);
+                    border: 1px solid rgba(56, 232, 255, 0.34);
                     border-radius: 6px;
                     padding: 4px 10px;
                     box-sizing: border-box;
@@ -669,8 +676,8 @@
                     .currency-tag {
                         font-size: 0.58rem;
                         font-weight: 900;
-                        color: #10b981;
-                        background: rgba(16, 185, 129, 0.12);
+                        color: $trj-cyan-bright;
+                        background: rgba(0, 216, 255, 0.14);
                         padding: 2px 5px;
                         border-radius: 4px;
 
@@ -702,13 +709,13 @@
         grid-template-columns: 1fr 1fr !important;
         gap: 12px !important;
         max-width: 800px !important;
-        margin: 5px auto 2px auto !important;
+        margin: 8px auto 1.5rem auto !important;
         width: 100%;
 
         @include mobile-or-tablet-screen {
             grid-template-columns: 1fr 1fr !important;
             gap: 8px !important;
-            margin: 24px auto 4px auto !important; /* 8px wrapper gap + 24px margin-top = true 32px gap */
+            margin: 20px auto 1.25rem auto !important;
             max-width: 100% !important;
         }
     }
@@ -731,11 +738,12 @@
         }
 
         &--over {
-            background: #059669;
-            box-shadow: 0 4px 16px rgba(5, 150, 105, 0.35);
+            background: linear-gradient(180deg, #16d6ff 0%, $trj-cyan-mid 100%);
+            color: #04121a;
+            box-shadow: 0 4px 16px rgba(0, 216, 255, 0.35);
 
             &:hover {
-                background: #047857;
+                filter: brightness(1.06);
             }
         }
 
@@ -772,7 +780,8 @@
             margin-top: 2px;
             font-size: 0.55rem;
             font-weight: 700;
-            background: rgba(0, 0, 0, 0.25);
+            background: rgba(0, 0, 0, 0.22);
+            color: inherit;
             padding: 2px 5px;
             border-radius: 4px;
 
@@ -796,7 +805,7 @@
     100% { transform: translateX(-50%) translateY(-4px); }
 }
 
-@keyframes pulseEmerald {
-    0% { box-shadow: 0 0 6px rgba(0, 168, 107, 0.4); }
-    100% { box-shadow: 0 0 16px rgba(52, 211, 153, 0.85); }
+@keyframes pulseCyan {
+    0% { box-shadow: 0 0 6px rgba(0, 216, 255, 0.4); }
+    100% { box-shadow: 0 0 16px rgba(56, 232, 255, 0.85); }
 }
